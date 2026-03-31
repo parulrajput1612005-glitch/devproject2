@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User App</title>
+</head>
+
+<body>
+
+    <h2>Add User</h2>
+
+    <input type="text" id="name" placeholder="Name"><br><br>
+    <input type="email" id="email" placeholder="Email"><br><br>
+    <input type="text" id="role" placeholder="Role"><br><br>
+
+    <button onclick="addUser()">Add User</button>
+
+    <script>
+        async function addUser() {
+            const res = await fetch("http://localhost:5000/api/users", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("name").value,
+                    email: document.getElementById("email").value,
+                    role: document.getElementById("role").value
+                })
+            });
+
+            const data = await res.json();
+            alert("User Added");
+        }
+    </script>
+
+</body>
+
+</html>
